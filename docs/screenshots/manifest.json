@@ -461,8 +461,8 @@
   },
   "settings": {
     "about": {
-      "dark": "fdc6bfd497767dd256cd0ce588360de578073094a0d238618e03dfe4a47d8724",
-      "light": "35b4960c4441f1223cfa9bb3d49fa1710b2fb14051bcdc1c159d7396bc4af7e8"
+      "dark": "b18f6c85efb491fcd0a7f80e8412fdbac2655a456976a8c89d44a7516b4a9874",
+      "light": "fd4814d7d9b89dadd88261837d28ae9b248583a616ea4e250bb4572a54777e26"
     },
     "developer": {
       "dark": "cfeb5f3d317244cb989465035d6da1cc5ddb41a2532243de4f76eed4d792ad57",
@@ -491,14 +491,14 @@
   },
   "settings-about-error": {
     "error": {
-      "dark": "e343a8122d8997c756723ee4ce196d8c0fdac22ab1af11a29ea21e1cc740a851",
-      "light": "7a866a7c67a1b3ff31c9ac71f7eb498ddd25620b364ba49057c9a2d8630ed8d6"
+      "dark": "702d2f7452cbdf46dbde0bf62e94e0458317d6ea53060b67810fde6e0b652fef",
+      "light": "bbe7b7da7b2ec734840aad7533262b0e5c4e79ffd34b916f166db483911016cb"
     }
   },
   "settings-about-missing-manifest": {
     "error": {
-      "dark": "95896e405121a8c1c67a04f6f224290a55f4a7819bbafdba58016b3c5350b3a7",
-      "light": "c1d4766e3e2c1f85f66cc9c99f60f76621ac7bbe2e4d30958d6c529809640e0a"
+      "dark": "df69019d31dbc462a85f7b9e1c2c992bb825ab66e66687eb59ae40bafacbd51e",
+      "light": "f049c1fc71803980b4bb9c4468cc6f0a0fe4d216ce6debfe22e3358f56145015"
     }
   },
   "settings-worktree-location": {
@@ -675,8 +675,8 @@
   },
   "update-check-tab": {
     "up-to-date": {
-      "dark": "1fdd65024187b2be9a865df43fbd3968cf760ad87b6a3c2ba1e1e73435cf0e84",
-      "light": "ec9518c8bba553c552c92efe5f1e0a231d7910b151533e08fe459d59e8b6a5e6"
+      "dark": "6d4d46bb4005e84cd218123a605ae68dfe51fcbfbb22eadeda0a6f2d5c710f4d",
+      "light": "b0fce338fa523656842908907242feca1fb6715b7f769f400770b4e8c5accd38"
     }
   },
   "update-downloading": {
