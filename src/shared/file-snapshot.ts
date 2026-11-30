@@ -13,6 +13,16 @@
  * as it did is dropped. Every real change git makes to these files replaces
  * them through a lockfile rename, which writes a new modification time.
  *
+ * One known limit: on Windows the inode is not compared (see below), and a
+ * loose branch ref is always 41 bytes, so a ref update is noticed by its
+ * modification time alone. NTFS keeps 100ns times, so this only matters on
+ * coarse-grained volumes (FAT32 at 2s, some SMB shares), where two updates
+ * to one branch inside a single tick look identical and the second is
+ * dropped until the next change. Creation time can't stand in for the
+ * inode there: NTFS "tunnelling" carries a file's creation time over to a
+ * new file created under the same name, which is exactly what a lockfile
+ * rename does.
+ *
  * Pure data and a pure comparison, so the platform rules are tested here
  * rather than only on a Windows runner.
  */

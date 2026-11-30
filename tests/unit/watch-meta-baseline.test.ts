@@ -57,6 +57,30 @@ describe('MetaBaseline', () => {
     expect(await baseline.changed(paths.index)).toBe(false)
   })
 
+  it('passes one change once even when overlapping events race for it', async () => {
+    const baseline = new MetaBaseline()
+    await baseline.seed(paths)
+
+    await touch(paths.index, 'index, staged')
+    // The directory watch and the file poll both report it, at once.
+    const results = await Promise.all([
+      baseline.changed(paths.index),
+      baseline.changed(paths.index),
+      baseline.changed(paths.index)
+    ])
+
+    expect(results.filter(Boolean)).toHaveLength(1)
+    expect(await baseline.changed(paths.index)).toBe(false)
+  })
+
+  it('records a branch seeded in the background before comparing against it', async () => {
+    const baseline = new MetaBaseline()
+    await baseline.seed(paths)
+
+    // Straight after seed(), with the refs/heads walk possibly still running.
+    expect(await baseline.changed(join(paths.refsHeads, 'feature', 'x'))).toBe(false)
+  })
+
   it('passes a branch created after seeding, and packed-refs appearing', async () => {
     const baseline = new MetaBaseline()
     await baseline.seed(paths)

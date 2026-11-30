@@ -78,5 +78,8 @@
     "eslint-plugin-react": {
       "eslint": "$eslint"
     }
+  },
+  "engines": {
+    "node": ">=22.22"
   }
 }
