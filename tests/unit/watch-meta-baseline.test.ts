@@ -84,6 +84,7 @@ describe('MetaBaseline', () => {
   it('passes a branch created after seeding, and packed-refs appearing', async () => {
     const baseline = new MetaBaseline()
     await baseline.seed(paths)
+    await baseline.settled()
 
     const created = join(paths.refsHeads, 'new')
     await fs.writeFile(created, 'c'.repeat(40) + '\n', 'utf8')
@@ -96,6 +97,7 @@ describe('MetaBaseline', () => {
   it('passes a deleted branch', async () => {
     const baseline = new MetaBaseline()
     await baseline.seed(paths)
+    await baseline.settled()
 
     await fs.rm(join(paths.refsHeads, 'feature', 'x'))
 

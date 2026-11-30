@@ -73,6 +73,17 @@ export class MetaBaseline {
   }
 
   /**
+   * Resolves once the background `refs/heads` walk `seed()` started has
+   * recorded every loose ref. The watcher never needs it, since `changed()`
+   * waits for the walk itself. A caller that changes refs straight after
+   * `seed()` and expects the change to count does, or the walk can record
+   * the already-changed state as the baseline.
+   */
+  settled(): Promise<void> {
+    return this.#refsSeeded
+  }
+
+  /**
    * Whether `path` differs from its last recorded state, recording the new
    * state either way, so a burst of events for one change passes once. A
    * stat that fails for any reason other than the file being absent counts
