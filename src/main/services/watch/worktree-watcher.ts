@@ -6,6 +6,7 @@ import { createDebouncer, type Debouncer } from '../../../shared/debounce'
 import type { GitRunner } from '../git/git-runner'
 import { buildIgnorePredicate, MAX_WATCHED_DIRECTORIES, parseIgnoredDirectories } from './ignore'
 import { reasonForGitPath, resolveGitWatchPaths } from './git-paths'
+import { MetaBaseline } from './meta-baseline'
 
 const TRAILING_DEBOUNCE_MS = 250
 const MAX_DEBOUNCE_WAIT_MS = 1000
@@ -29,12 +30,14 @@ const DEFAULT_SUPPRESS_MS = 400
  * (`_handleDir`/`_handleRead` in chokidar's `handler.js`) only re-arms a
  * *file* watch for a name it hasn't seen in that directory before — a rename
  * onto an existing, already-tracked name is invisible to it too, for the same
- * underlying reason. `usePolling: true` switches these few, small watches
- * from `fs.watch` to `fs.watchFile`, which re-`stat`s the literal path on an
- * interval instead of holding a watch bound to a specific handle — so it
- * doesn't matter what got swapped in underneath. This is a documented,
- * widely-used community workaround for exactly this Windows gap (see e.g.
- * chokidar#611, chokidar#237), not a guess; verifying it actually clears CI
+ * underlying reason. `backend: 'polling'` switches these few, small watches
+ * from `fs.watch` to chokidar's own polling, which re-`stat`s the literal
+ * path on an interval (comparing size and modification time) instead of
+ * holding a watch bound to a specific handle — so it doesn't matter what got
+ * swapped in underneath. (chokidar 5 did this with `fs.watchFile` under
+ * `usePolling`; chokidar 6 deprecates that option in favour of `backend`.)
+ * This is a documented, widely-used community workaround for exactly this
+ * Windows gap (see e.g. chokidar#611, chokidar#237), not a guess; verifying it actually clears CI
  * on `windows-latest` is the one part of this that can't be confirmed
  * locally. Scoped to just these few files/directories — never the tree
  * watcher, which is the unbounded-cost recursive watch this class exists to
@@ -46,8 +49,8 @@ const DEFAULT_SUPPRESS_MS = 400
  * happens to run on — the one part of this fix that can't be exercised
  * end-to-end without a Windows runner.
  */
-export function metaWatchOptions(platform: NodeJS.Platform): { usePolling?: true } {
-  return platform === 'win32' ? { usePolling: true } : {}
+export function metaWatchOptions(platform: NodeJS.Platform): { backend?: 'polling' } {
+  return platform === 'win32' ? { backend: 'polling' } : {}
 }
 
 const META_WATCH_OPTIONS = metaWatchOptions(process.platform)
@@ -277,6 +280,22 @@ export class WorktreeWatcher {
     if (!isCurrent()) return
     if (!gitPaths) return
 
+    // Every metadata event is checked against the files themselves before
+    // it counts, using a baseline taken before any metadata watch starts:
+    // chokidar's polling backend has reported changes to files nothing had
+    // touched (#158). See `MetaBaseline`.
+    const baseline = new MetaBaseline()
+    await baseline.seed(gitPaths)
+    if (!isCurrent()) return
+    const onMetaEvent = (changedPath: string): void => {
+      if (!isCurrent()) return
+      const reason = reasonForGitPath(changedPath, gitPaths)
+      if (!reason) return
+      void baseline.changed(changedPath).then((changed) => {
+        if (changed && isCurrent()) this.#debouncer?.trigger(reason)
+      })
+    }
+
     // `refs/heads`: a direct, recursively-watched directory, as before —
     // nested branch names (`refs/heads/feature/x`) need the recursion, and
     // unlike the single files below, the directory holding them is never
@@ -293,11 +312,7 @@ export class WorktreeWatcher {
         ignoreInitial: true,
         ...META_WATCH_OPTIONS
       })
-      refsWatcher.on('all', (_event, changedPath) => {
-        if (!isCurrent()) return
-        const reason = reasonForGitPath(changedPath, gitPaths)
-        if (reason) this.#debouncer?.trigger(reason)
-      })
+      refsWatcher.on('all', (_event, changedPath) => onMetaEvent(changedPath))
       refsWatcher.on('error', (error) => {
         console.error(`[watcher] refs watch failed for ${target}:`, error)
         if (isCurrent()) void this.#teardown()
@@ -335,7 +350,7 @@ export class WorktreeWatcher {
     // `worktrees/<name>/` plus the shared common `.git` for `packed-refs`)
     // reproduce the same failure shape even though both exist here: only
     // the array's last entry reliably ends up watched on `windows-latest`
-    // under `usePolling`. A separate small watcher per directory has no
+    // with polling. A separate small watcher per directory has no
     // such multi-path array for chokidar to mishandle.
     for (const dir of existingMetaDirs) {
       const metaWatcher = watchPaths(dir, {
@@ -343,11 +358,7 @@ export class WorktreeWatcher {
         depth: 0,
         ...META_WATCH_OPTIONS
       })
-      metaWatcher.on('all', (_event, changedPath) => {
-        if (!isCurrent()) return
-        const reason = reasonForGitPath(changedPath, gitPaths)
-        if (reason) this.#debouncer?.trigger(reason)
-      })
+      metaWatcher.on('all', (_event, changedPath) => onMetaEvent(changedPath))
       metaWatcher.on('error', (error) => {
         console.error(`[watcher] metadata watch failed for ${target}:`, error)
         if (isCurrent()) void this.#teardown()
@@ -361,7 +372,7 @@ export class WorktreeWatcher {
     // directory watches above: `index`
     // and `HEAD` watched a second time, as the literal file paths, with
     // polling. Two attempts already tried to fix the linked-worktree case
-    // on `windows-latest` by adjusting the *directory* watch (usePolling on
+    // on `windows-latest` by adjusting the *directory* watch (polling on
     // the directory; one watcher per directory instead of a shared array)
     // and neither cleared it, which points at something more specific than
     // either of those: chokidar's directory-level polling appears to work
@@ -369,16 +380,15 @@ export class WorktreeWatcher {
     // same shape of check native directory events already have trouble
     // with — a rename onto an existing name changes no name in that list,
     // so nothing about the entry looking different is what a directory poll
-    // is built to notice. `fs.watchFile` on the exact file path, which is
-    // what `usePolling` actually maps to at the file level, re-stats that
-    // one path every interval and compares the whole `Stats` object
+    // is built to notice. Polling the exact file path re-stats that one
+    // path every interval and compares its size and modification time
     // regardless of the inode behind it — the change chokidar's own cited
     // community fixes (chokidar#611, #237) are about, and unlike those
     // issues, this file's very first fix in this PR already established
     // that a directory-level watch is what's needed elsewhere (a `depth: 0`
     // watch is what lets `packed-refs`, which is often simply absent, be
     // noticed once it's created — a *file* watch on a path with nothing
-    // there yet is a different, better-trodden case for `fs.watchFile`,
+    // there yet is a different, better-trodden case for a poll,
     // which already tolerates ENOENT and starts reporting once the path
     // appears, so it isn't dropped from this list on existence either).
     // `packed-refs` itself is deliberately left off this second pass: it
@@ -389,13 +399,9 @@ export class WorktreeWatcher {
       for (const file of [gitPaths.index, gitPaths.head]) {
         const fileWatcher = watchPaths(file, {
           ignoreInitial: true,
-          usePolling: true
+          backend: 'polling'
         })
-        fileWatcher.on('all', (_event, changedPath) => {
-          if (!isCurrent()) return
-          const reason = reasonForGitPath(changedPath, gitPaths)
-          if (reason) this.#debouncer?.trigger(reason)
-        })
+        fileWatcher.on('all', (_event, changedPath) => onMetaEvent(changedPath))
         fileWatcher.on('error', (error) => {
           console.error(`[watcher] metadata file watch failed for ${target}:`, error)
           if (isCurrent()) void this.#teardown()
