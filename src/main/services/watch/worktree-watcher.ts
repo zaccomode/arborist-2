@@ -6,6 +6,7 @@ import { createDebouncer, type Debouncer } from '../../../shared/debounce'
 import type { GitRunner } from '../git/git-runner'
 import { buildIgnorePredicate, MAX_WATCHED_DIRECTORIES, parseIgnoredDirectories } from './ignore'
 import { reasonForGitPath, resolveGitWatchPaths } from './git-paths'
+import { MetaBaseline } from './meta-baseline'
 
 const TRAILING_DEBOUNCE_MS = 250
 const MAX_DEBOUNCE_WAIT_MS = 1000
@@ -277,6 +278,22 @@ export class WorktreeWatcher {
     if (!isCurrent()) return
     if (!gitPaths) return
 
+    // Every metadata event is checked against the files themselves before
+    // it counts, using a baseline taken before any metadata watch starts:
+    // chokidar's polling backend has reported changes to files nothing had
+    // touched (#158). See `MetaBaseline`.
+    const baseline = new MetaBaseline()
+    await baseline.seed(gitPaths)
+    if (!isCurrent()) return
+    const onMetaEvent = (changedPath: string): void => {
+      if (!isCurrent()) return
+      const reason = reasonForGitPath(changedPath, gitPaths)
+      if (!reason) return
+      void baseline.changed(changedPath).then((changed) => {
+        if (changed && isCurrent()) this.#debouncer?.trigger(reason)
+      })
+    }
+
     // `refs/heads`: a direct, recursively-watched directory, as before —
     // nested branch names (`refs/heads/feature/x`) need the recursion, and
     // unlike the single files below, the directory holding them is never
@@ -293,11 +310,7 @@ export class WorktreeWatcher {
         ignoreInitial: true,
         ...META_WATCH_OPTIONS
       })
-      refsWatcher.on('all', (_event, changedPath) => {
-        if (!isCurrent()) return
-        const reason = reasonForGitPath(changedPath, gitPaths)
-        if (reason) this.#debouncer?.trigger(reason)
-      })
+      refsWatcher.on('all', (_event, changedPath) => onMetaEvent(changedPath))
       refsWatcher.on('error', (error) => {
         console.error(`[watcher] refs watch failed for ${target}:`, error)
         if (isCurrent()) void this.#teardown()
@@ -343,11 +356,7 @@ export class WorktreeWatcher {
         depth: 0,
         ...META_WATCH_OPTIONS
       })
-      metaWatcher.on('all', (_event, changedPath) => {
-        if (!isCurrent()) return
-        const reason = reasonForGitPath(changedPath, gitPaths)
-        if (reason) this.#debouncer?.trigger(reason)
-      })
+      metaWatcher.on('all', (_event, changedPath) => onMetaEvent(changedPath))
       metaWatcher.on('error', (error) => {
         console.error(`[watcher] metadata watch failed for ${target}:`, error)
         if (isCurrent()) void this.#teardown()
@@ -391,11 +400,7 @@ export class WorktreeWatcher {
           ignoreInitial: true,
           usePolling: true
         })
-        fileWatcher.on('all', (_event, changedPath) => {
-          if (!isCurrent()) return
-          const reason = reasonForGitPath(changedPath, gitPaths)
-          if (reason) this.#debouncer?.trigger(reason)
-        })
+        fileWatcher.on('all', (_event, changedPath) => onMetaEvent(changedPath))
         fileWatcher.on('error', (error) => {
           console.error(`[watcher] metadata file watch failed for ${target}:`, error)
           if (isCurrent()) void this.#teardown()
