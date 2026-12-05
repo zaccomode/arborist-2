@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { SCREENSHOT_NOW, anchorClock } from '../../scripts/screenshots/clock'
+import { SCREENSHOT_NOW } from '../../scripts/screenshots/clock'
+import { anchorClock } from '../../src/shared/clock'
 import { formatCommitTimestamp, formatRelativeDate } from '../../src/shared/format'
 
 /**
@@ -67,7 +68,7 @@ describe('anchorClock (#197)', () => {
   })
 
   it('keeps the ages the captures show the same as the months go by', () => {
-    // What #196 hit: the same commit read "10mo", then "11mo" a month later.
+    // What #197 is about: the same commit read "10mo", then "11mo" a month later.
     const ages = [Date.parse('2026-11-20T00:00:00Z'), Date.parse('2026-12-25T00:00:00Z')].map(
       (machine) => {
         const clock = machineClock(machine)

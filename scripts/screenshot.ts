@@ -27,7 +27,7 @@ import { _electron as electron, type ElectronApplication, type Page } from 'play
 // Node's native type stripping resolves ESM imports literally, so this needs
 // the real file extension rather than a bare specifier.
 import { scenarios, type Scenario } from './screenshots/scenarios.ts'
-import { SCREENSHOT_NOW, anchorClock } from './screenshots/clock.ts'
+import { SCREENSHOT_NOW } from './screenshots/clock.ts'
 import {
   MANIFEST_PATH,
   README_PATH,
@@ -168,21 +168,16 @@ async function capture(scenario: Scenario, outDir: string, manifest: Manifest): 
     ARBORIST_DISABLE_WATCHER: '1',
     GIT_AUTHOR_DATE: '2026-01-05T12:00:00Z',
     GIT_COMMITTER_DATE: '2026-01-05T12:00:00Z',
+    // The renderer's clock. Commit dates are pinned, but ages are measured
+    // against "now", so without this "10mo" turned into "11mo" as the months
+    // went by (#197). The preload anchors `Date` here before the page loads.
+    ARBORIST_CLOCK_START: String(SCREENSHOT_NOW),
     ...(await scenario.setup?.({ userDataDir, workDir }))
   }
   const app = await launch(userDataDir, env)
 
   try {
     const window = await app.firstWindow()
-    // Commit dates are pinned, but the renderer measures their ages against
-    // its own clock, so without this "10mo" turned into "11mo" as the months
-    // went by and changed hashes in PRs that hadn't touched those screens
-    // (#197). The window is already loading by the time Playwright hands it
-    // over, so the script is registered for the next load and the window
-    // reloaded into it. Everything the app shows is fetched from main over
-    // IPC after that load, so nothing rendered under the real clock survives.
-    await app.context().addInitScript(anchorClock, SCREENSHOT_NOW)
-    await window.reload()
     await window.waitForLoadState('domcontentloaded')
     // Captures show end states, so CSS motion only adds risk, and it made a
     // handful of captures flip between two renderings a few anti-aliased
