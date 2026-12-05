@@ -27,6 +27,7 @@ import { _electron as electron, type ElectronApplication, type Page } from 'play
 // Node's native type stripping resolves ESM imports literally, so this needs
 // the real file extension rather than a bare specifier.
 import { scenarios, type Scenario } from './screenshots/scenarios.ts'
+import { SCREENSHOT_NOW } from './screenshots/clock.ts'
 import {
   MANIFEST_PATH,
   README_PATH,
@@ -167,6 +168,10 @@ async function capture(scenario: Scenario, outDir: string, manifest: Manifest): 
     ARBORIST_DISABLE_WATCHER: '1',
     GIT_AUTHOR_DATE: '2026-01-05T12:00:00Z',
     GIT_COMMITTER_DATE: '2026-01-05T12:00:00Z',
+    // The renderer's clock. Commit dates are pinned, but ages are measured
+    // against "now", so without this "10mo" turned into "11mo" as the months
+    // went by (#197). The preload anchors `Date` here before the page loads.
+    ARBORIST_CLOCK_START: String(SCREENSHOT_NOW),
     ...(await scenario.setup?.({ userDataDir, workDir }))
   }
   const app = await launch(userDataDir, env)

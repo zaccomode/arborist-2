@@ -9,6 +9,7 @@ import {
   type IpcReturn
 } from '../shared/ipc-contract'
 import type { IpcResult } from '../shared/result'
+import { anchorClock } from '../shared/clock'
 
 const allowedChannels = new Set<string>(IPC_CHANNELS)
 const allowedEventChannels = new Set<string>(IPC_EVENT_CHANNELS)
@@ -44,3 +45,11 @@ const api: ArboristApi = {
 }
 
 contextBridge.exposeInMainWorld('arborist', api)
+
+// The screenshot runner's fixed "now" (#197), so commit ages read the same
+// on every run. This runs before any page script, so the app never renders
+// under the real clock. Nothing sets the variable outside a capture.
+const clockStart = Number(process.env['ARBORIST_CLOCK_START'])
+if (process.env['ARBORIST_CLOCK_START'] && Number.isFinite(clockStart)) {
+  contextBridge.executeInMainWorld({ func: anchorClock, args: [clockStart] })
+}
