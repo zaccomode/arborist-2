@@ -93,34 +93,34 @@
   },
   "commit-graph": {
     "graph": {
-      "dark": "e32280693d9753f59c172316f756abbc68b8be7934b5b2786116eccf12f0dfd8",
-      "light": "04cd0cd50b878b439ee174ceec7cc93407db763514c1a7867d06615f684c3e55"
+      "dark": "d3b74366067c19155d397d97847bee7ad85979ee1c759a905ad460031d07e0f6",
+      "light": "bb115d72b2bf4e83439d092e83972b10d89bfe5e619e83c9d4f9e2cbdb70a63b"
     },
     "inspector-file": {
-      "dark": "d334b37146f040b027d7b998d5bd173bb3650b2612e8f633b7e99a7c20b1ea79",
-      "light": "e4f02edbd168b5b34b87043a5a84773038b277f817514f271bbea82eea133dff"
+      "dark": "9511379636a3c64988319daa25e522507791cffb7c3c37fdf83a121a296f982b",
+      "light": "695841fd93507541d734d5104ee8d30291ec1293b257c34299530a0b7034f86a"
     },
     "inspector-merge": {
-      "dark": "75ef137a539a8d84d0c78c620d207bf5917d0c33a084cc24495674e42b92b295",
-      "light": "4fbab52eb436daca30e8d98693f3484885f2dd712e093bf9f6b1d05e5e970476"
+      "dark": "be6defb8de6eac0f1ac68ae455412b3d857d1d6e39d2b6d9610a5591382fda46",
+      "light": "8ce7133d9aa7e851f06368e983c51ee7af66cf555360ea16a031db59953573b8"
     },
     "inspector-plain": {
-      "dark": "70426b7867fbeafbe0722af80ddb7acdf4cf97aa21792eb12d6aefee54987b2e",
-      "light": "d4455d915e4c164a50786b06f39a3daa6df4a647d57db2c286e28475164150df"
+      "dark": "1e8bb71690553f29881f74bca4649f971eb46b315de882fd72feec83b6af59f6",
+      "light": "80a6066baa4b6af1d778bee69bd2180a4aedf45487b2883cbf3eb581b57b3c76"
     },
     "paging-a": {
-      "dark": "c3a2b85562b52ed9d64937459533b212e18e40119bc1db7556ec29ba354263c2",
-      "light": "cc091a77dc940133462e30b1d55c24329597fe8941018ba022121d46c418b494"
+      "dark": "feb566f2727afeb28617904b41af78b9f4d6e03fc9905cb3824def61e4a1d103",
+      "light": "b88459ab997491a1882ed599239c3bf8669436167233eabd232f3dc18a4a5c1c"
     },
     "paging-b": {
-      "dark": "289a7941cb15df8e7c4bf5287f63fef7ec184edad8cccea03cb487cc7d9f5d8c",
-      "light": "5ab3d6357478e577d3757d8dd33e9aceb536489e7c916f53c0a21630ccb4dc85"
+      "dark": "3c886e009ec28f8acb89fd0bb24a1e096436378e0d8dc42f92da4a7c3f0b0e65",
+      "light": "7cfa509ef9580ed543de982df172ab3d78ef16115e5b644beea6c605dd2d8648"
     }
   },
   "commit-graph-crossing-lanes": {
     "graph": {
-      "dark": "4e8ee331db1e85295a3955cb1ca5d772d56e6eca91ac80cccfd0b9e8930a53b2",
-      "light": "7aee702fc266b0549377ccf6387b9d4b514fd18b09ab7cb22a2f230e77823d85"
+      "dark": "661b33af27da7b73ac8996d33b4dcfb026c6c4faecba341322b068bc626420af",
+      "light": "3029613ba795367e400478eaecc3d67d5e3e8a9e23dcb963b7e80fc02c9f6fc3"
     }
   },
   "commit-no-identity": {
@@ -429,16 +429,16 @@
   },
   "recent-commits": {
     "inspector": {
-      "dark": "1d17917ddda5f45d73a463b1ad8eecb59121aa0fd1c9a5ad47224c6e7f207bec",
-      "light": "6fe7bbdf901eb8d8bd38c9662c0842edb420e63f3675e057ed2d743908000159"
+      "dark": "54136bf3a9d589c6673fe2faf442e58d21f2d12bb61f7edb582a2949a921263c",
+      "light": "9e4e5a37fe7793a66b85cfb031cf875ed4857eb5813503648ee0a92209d2313c"
     },
     "list": {
-      "dark": "29e592f62a393b793ca8b1e83a923d1d125935d2cac69f7ce12003d66399ef38",
-      "light": "4dc7246e0428847b75a520d6d27027a54651ce794b38a2cc3620705f4dd29d1f"
+      "dark": "3c7d181743d1889a21f53f5d2e026aa55c7926267ad0d300770d189a260bceb9",
+      "light": "59f1f48ee8875db7f934a6865b5ecc49a78cebc85aa766caab4895719ccfebdd"
     },
     "loaded-more": {
-      "dark": "a731b266d9c7e34c2149ad65226083b9e0bd950d95794a84dc842a69c0320452",
-      "light": "83754e2cd158b7e61999cba11b9396f8313b6bd97f840ae853325154a4aeeb04"
+      "dark": "b9cde79ecb5aaad4b2aab28228f17ac69ee4250bdf6b5f74e309381a832cc61d",
+      "light": "8f02b8caf07965386ea3f40b06f06fd9a173bb72b4c38f198b8a4bec942ba169"
     }
   },
   "remote-branches": {
@@ -455,14 +455,14 @@
       "light": "f339ac7b9f8078df2f3fd9194b55a560de0213071958f4ae7a04c36f9244341b"
     },
     "detail": {
-      "dark": "509de580e72f912bbf24146121ece987654cbf5b7d3707a713ffb829f077f904",
-      "light": "6f939d1523a3b982ee791e03b8497691b29b53a10ca100f25b6b704b80fd0ab6"
+      "dark": "375a636c2529f1e9172cb222ce77a978495208cbb3dc13edff8ee75b7535f7d0",
+      "light": "3bb0799ae2a8309219644142e4ab19bc2024d8204e4fe545a2acdd69d5dd8f47"
     }
   },
   "settings": {
     "about": {
-      "dark": "f5c5023d94566cb2e87516c7c26bc70c72026cdc37465621a936cff85d628712",
-      "light": "ae73d04bb6b8df1aac55b48c407b6e022f40cc743df3cd558dcae04f9b0c7a1f"
+      "dark": "4760fec3eabd07288b102c277ebd96009cda466601c43fbd4e9491188352955b",
+      "light": "9ae8c350d0cc452458beb76802625b4a87be524dbf33fd3fcc65a52c8deebc9f"
     },
     "developer": {
       "dark": "cfeb5f3d317244cb989465035d6da1cc5ddb41a2532243de4f76eed4d792ad57",
@@ -491,14 +491,14 @@
   },
   "settings-about-error": {
     "error": {
-      "dark": "5f1f70e853351af8c4e61463b8c5df9b6afc9958a06be2b4b20573cf65df7629",
-      "light": "6d3eb80d5d579c8c5a45e281770a9c8ad1f26bb51555550afd9935e304e94da3"
+      "dark": "102cb938e104df91c29071a4ca48aac488e8018141d7ee6cfcaeeb4278c94f2f",
+      "light": "e70caa64100411c539c3c9991247d916d5a6ed7ff3dc658344f44c27d3e85a49"
     }
   },
   "settings-about-missing-manifest": {
     "error": {
-      "dark": "9b08dcb48bff195c33f3b101c77c2b7f968f07e730874584fcec309592f327d9",
-      "light": "1ae3b0409dc653c0008a1704e906a5e3b13ed9eca09d293cfebed66f856db606"
+      "dark": "d0b052999ac92329b71134cbc47d43b62669f7729fa82cd8ebff2d27d7075f13",
+      "light": "8d8fa901d0cd4023a89b3b02bdeb75e024f2f69c96396bb60f4a9d2119f2c275"
     }
   },
   "settings-worktree-location": {
@@ -675,8 +675,8 @@
   },
   "update-check-tab": {
     "up-to-date": {
-      "dark": "7e1e3780dd929bb00cf6dc787674743e7cd16b4da2bc73d6cc1629841b90259c",
-      "light": "83fe8767870c9ae252b72af98e88ff35b3a266d1cc3f6860ff8c07e7cb37fc03"
+      "dark": "5c3079b93918f1dbc01ed446668356491fd61127a64a6f6f247513d5906fc653",
+      "light": "2de84d692a15cb5889c6e6a541e6f7c28998fd53951e266b87677784e899270e"
     }
   },
   "update-downloading": {
@@ -755,8 +755,8 @@
   },
   "worktree-detail": {
     "commit-graph": {
-      "dark": "b8ac7cbd75934832433725d0cb9d328587bfcb049c74efdd5feaebcb4873cb4b",
-      "light": "abe50d421af5c4a7a3e3629706cfdbf63943951012ca46a1947b61b68032ea91"
+      "dark": "e8aa810190ad1d0df5ae549f198f2bdd354f9b255dc16132026373968ce7323e",
+      "light": "3bc50c2d24bb51492616f09479c5e54bfb6e4f3931214d7fbee44416d50baf22"
     },
     "overview": {
       "dark": "e0c3aa14ca8cb11d02afedf2d8745398e5dbfac8ba9358452b742b156292b29d",
