@@ -16,6 +16,7 @@ files:
   - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
   - '!{docs,scripts,tests,build}/*'
   - '!{components.json,concept.png,playwright.config.ts,vitest.config.ts,skills-lock.json}'
+  - '!.screenshots/*'
 asarUnpack:
   - resources/**
 
