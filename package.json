@@ -78,10 +78,14 @@
     "eslint-plugin-react": {
       "eslint": "$eslint"
     },
-    "node-gyp": "^13.2.0",
-    "tar": "^8.1.6"
+    "app-builder-lib": {
+      "tar": "^8.1.6"
+    },
+    "@electron/rebuild": {
+      "node-gyp": "^13.2.0"
+    }
   },
   "engines": {
-    "node": ">=22.22"
+    "node": "^22.22.2 || ^24.15.0 || >=26"
   }
 }
