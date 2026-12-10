@@ -1,6 +1,6 @@
 {
   "name": "arborist",
-  "version": "3.19.1",
+  "version": "3.20.0",
   "description": "Cross-platform git worktree manager",
   "main": "./out/main/index.js",
   "author": "Isaac Shea",
@@ -77,9 +77,15 @@
     "minimatch@>=7.0.0 <11.0.1": "^11.0.1",
     "eslint-plugin-react": {
       "eslint": "$eslint"
+    },
+    "app-builder-lib": {
+      "tar": "^8.1.6"
+    },
+    "@electron/rebuild": {
+      "node-gyp": "^13.2.0"
     }
   },
   "engines": {
-    "node": ">=22.22"
+    "node": "^22.22.2 || ^24.15.0 || >=26"
   }
 }
