@@ -17,11 +17,21 @@ function copiesOf(name: string): [string, string][] {
     .map(([path, pkg]) => [path, pkg.version!])
 }
 
-/** `a` compared with `b`, for plain `x.y.z` versions. */
+/**
+ * `a` compared with `b` by semver precedence, as far as this test needs it:
+ * build metadata is ignored, and a prerelease sorts before its release, so
+ * `7.8.6-rc.0` still counts as inside a range that `7.8.6` fixes.
+ */
 function compare(a: string, b: string): number {
-  const [x, y] = [a, b].map((v) => v.split('-')[0].split('.').map(Number))
-  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]
-  return 0
+  const [x, y] = [a, b].map((v) => {
+    const [core, pre] = v.split('+')[0].split(/-(.*)/s)
+    return { core: core.split('.').map(Number), pre }
+  })
+  for (let i = 0; i < 3; i++) if (x.core[i] !== y.core[i]) return x.core[i] - y.core[i]
+  if (x.pre === y.pre) return 0
+  if (x.pre === undefined) return 1
+  if (y.pre === undefined) return -1
+  return x.pre < y.pre ? -1 : 1
 }
 
 /**
@@ -56,6 +66,13 @@ describe('compare', () => {
     expect(within('7.7.4', [['7.0.0', '7.8.6']])).toBe(true)
     expect(within('7.8.6', [['7.0.0', '7.8.6']])).toBe(false)
     expect(within('5.7.3', [['6.0.0', '6.3.2']])).toBe(false)
+  })
+
+  it('puts a prerelease before its release and ignores build metadata', () => {
+    expect(compare('7.8.6-rc.0', '7.8.6')).toBeLessThan(0)
+    expect(within('7.8.6-rc.0', [['7.0.0', '7.8.6']])).toBe(true)
+    expect(compare('7.8.6+build.1', '7.8.6')).toBe(0)
+    expect(within('7.8.5+build.1', [['7.0.0', '7.8.6']])).toBe(true)
   })
 })
 
