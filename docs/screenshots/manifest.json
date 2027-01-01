@@ -461,8 +461,8 @@
   },
   "settings": {
     "about": {
-      "dark": "519a81dfdfb06cd2bfa017f36c71e9cb0429284c4b67bfae62ce3bf1253cbd99",
-      "light": "cf19ee8ced72aae7477ba32881604be88f2d7dbbbc4140d4086c891caaaacd66"
+      "dark": "7b7befe23f67d40d011cbfd5792522a13d3c8eca7b58639df6fef594d80bacdb",
+      "light": "988105ae7f06dd2da316837146de71d90dd2d9c5b87862a1eb5e42cb40d0b8bb"
     },
     "developer": {
       "dark": "cfeb5f3d317244cb989465035d6da1cc5ddb41a2532243de4f76eed4d792ad57",
@@ -491,14 +491,14 @@
   },
   "settings-about-error": {
     "error": {
-      "dark": "9f1520b6700402791136152992db7a6deb80f13f74ecd7ceb401af58e500669b",
-      "light": "eed9d4c7b4001d3adf270040dc82ef9f2a2b3c89d1ac836349594a872149a933"
+      "dark": "4d880e981ebc3277901ef672d5b6b73a692ca2fa2aadb9a8f7a1ebe29e795ac5",
+      "light": "5d214457c4776731a166010cba6d48393144e69978817505782a4f0ece84714f"
     }
   },
   "settings-about-missing-manifest": {
     "error": {
-      "dark": "323aee6e052855fc4051fb3891464e25f4ab1ae4571652a9c67bcd1015734221",
-      "light": "b1e2383ce0162bf56c5effe209fcbc6b3dcf1fad27eeb47fc23ee02cf2580109"
+      "dark": "c833242252b1b1238bc25afcf5ff47cc35db2a0de5f2265173c2d1ff5f13c98c",
+      "light": "f3f367f592799a696eb0c6033b49f6e727c219bbaf257c8f8d33f650e6d00e3e"
     }
   },
   "settings-worktree-location": {
@@ -625,8 +625,8 @@
       "light": "0459deec210a2991da8a02e03b95d21431a94d4c80cca4ca9e700da45335f110"
     },
     "search": {
-      "dark": "631aec1b2b63f738e22e05abb96a71d8f119add526bc2e2b1d4e03e01b52d398",
-      "light": "0d413518bbd7e40e4446e5d769dcbb27dcb98aeb0c314991f66a1f17bbc8ceba"
+      "dark": "d043384905ffc09e93de10f3041bc4198b704002d9a00387ae2111066a8c1e17",
+      "light": "128ba7c91a64cdb60d0ee6fce33a2f4f178adccb3a317883e1359cc33a324f36"
     }
   },
   "switch-branch-create": {
@@ -639,12 +639,12 @@
       "light": "4ade589a3f429e7bf5a5be4ede129e2605abd3d14b4f798fec881ea84c26db0b"
     },
     "base-escaped": {
-      "dark": "6576930c35961c30e374e29058116b160ccff638d51637257fd8e36b1bbca210",
-      "light": "145db4684e3cae6a18bed286e2e71b04e37e78c53d2ff6bda8ab2755ebfdebd5"
+      "dark": "6624023437f5b089a83ca2aa6778399444e748fb7c9e3addff62246792682e65",
+      "light": "2b2d835569df543fa3a24b8d97035bd28e9b765cd0ae1cbc9bdfa922d3251574"
     },
     "create-option": {
-      "dark": "6576930c35961c30e374e29058116b160ccff638d51637257fd8e36b1bbca210",
-      "light": "145db4684e3cae6a18bed286e2e71b04e37e78c53d2ff6bda8ab2755ebfdebd5"
+      "dark": "6624023437f5b089a83ca2aa6778399444e748fb7c9e3addff62246792682e65",
+      "light": "2b2d835569df543fa3a24b8d97035bd28e9b765cd0ae1cbc9bdfa922d3251574"
     },
     "invalid-match": {
       "dark": "dd73e6981f78668264796125b5063e212b6468a4f27baf0f87cb18ede28a4abd",
@@ -655,12 +655,12 @@
       "light": "e004baaa27e861c407c0986382d4758908b4e5ad9eefe2bc4f317860ac35b824"
     },
     "loose-match": {
-      "dark": "7709e07ff4ed1645242ba3cb428b14828610d3452473f5aadd9eb5da56ae4407",
-      "light": "2d80f4df31c312b74bafac45ac9b0938cb8480a3e523e9a0a63cb72ffbb98ad4"
+      "dark": "f9da2d811ca63497c02bbe4189812d144da9fff28b03b20c4eefed15c5d65355",
+      "light": "3b736d1d642a3ac9e5f986b451c96ff8333d9f08b39734682e29a6089a6e9eb5"
     },
     "segment-match": {
-      "dark": "aa2bb9e3db9ec7b4911791b4a32c372d1088c95bf5af317733d695ce9d51e7d7",
-      "light": "ba9bd63356e3b3422c1e133c626843c638034c11fc5cbec1849d514d847af79e"
+      "dark": "b91a24899c0f41646e0f2e6c0fe797836389640c217bba43ed2f8bdb4463bb0f",
+      "light": "b4126baa4287e7e4a28c9defaefc5a50207fca4242a6f8b23cb86849e4035e62"
     }
   },
   "switch-branch-remote": {
@@ -675,8 +675,8 @@
   },
   "update-check-tab": {
     "up-to-date": {
-      "dark": "a9d1fe58511dd5c9ebb30a82ff43267afa9042c1eec109d14117d07b5ad81935",
-      "light": "969235d04709ce05185c6f9c42f4574734597ea0784e74be13aac566f246e5bc"
+      "dark": "5d43524398ddb784b83e7367adfd120e9d6714167700ff3dfc3df88380e0bdf9",
+      "light": "08b92d2b4986b5bcd0bb1b98e8bf3ac66a73d6883d92fa46d29ecdcf353bf858"
     }
   },
   "update-downloading": {
